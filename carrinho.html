@@ -1,11 +1,126 @@
 ﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8" />
-    <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrinho | Vulkano Store</title>
+    <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+
+    <!-- CABEÇALHO (igual ao das outras páginas) -->
+    <header class="topo">
+        <a class="logo" href="index.html">
+            <img src="imagens/logo-vulkano.png" alt="Vulkano Store" height="40">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="roupas.html">Roupas</a>
+            <a href="tenis.html">Tênis</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <div class="acoes">
+            <button class="interruptor" id="botao-tema" type="button" role="switch" aria-checked="false" aria-label="Modo escuro">
+                <span class="icone icone-sol">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                </span>
+                <span class="icone icone-lua">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                </span>
+                <span class="bolinha"></span>
+            </button>
+
+            <a class="carrinho" href="carrinho.html" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"></circle>
+                    <circle cx="18" cy="20" r="1.5"></circle>
+                    <path d="M2 3h3l2.6 12.4a1 1 0 0 0 .8.8h9.3a1 1 0 0 0 1-.8L21 7H6"></path>
+                </svg>
+                <span>Carrinho (<span id="contador">0</span>)</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="secao">
+            <h1 class="carrinho-titulo">Seu carrinho</h1>
+
+            <div class="carrinho-layout vazio" id="carrinho-layout">
+
+                <!-- LISTA DE ITENS -->
+                <div class="carrinho-itens" id="carrinho-itens">
+
+                    <!-- Mensagem de carrinho vazio (o carrinho.js mostra e esconde sozinho) -->
+                    <div class="carrinho-vazio" id="carrinho-vazio">
+                        <p>Seu carrinho está vazio.</p>
+                        <a class="botao" href="index.html">Ver produtos</a>
+                    </div>
+                    <!-- Os itens adicionados aparecem aqui (criados pelo carrinho.js) -->
+
+                </div>
+
+                <!-- RESUMO DO PEDIDO -->
+                <aside class="resumo" id="resumo" aria-labelledby="resumo-titulo" hidden>
+                    <h2 id="resumo-titulo">Resumo do pedido</h2>
+
+                    <div class="resumo-linha">
+                        <span>Subtotal</span>
+                        <span id="resumo-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span>Frete</span>
+                        <span>A calcular</span>
+                    </div>
+                    <div class="resumo-linha resumo-total">
+                        <span>Total</span>
+                        <span id="resumo-total">R$ 0,00</span>
+                    </div>
+
+                    <button class="botao" type="button">Finalizar compra</button>
+                    <a class="resumo-voltar" href="index.html">Continuar comprando</a>
+                </aside>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>&copy; 2026 Vulkano Store. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- CARRINHO (igual em todas as páginas) -->
+    <script src="carrinho.js"></script>
+
+    <!-- MODO ESCURO (igual ao das outras páginas) -->
+    <script>
+            (function () {
+              const botao = document.getElementById("botao-tema");
+              const raiz = document.documentElement;
+
+              function aplicarTema(tema) {
+                raiz.setAttribute("data-theme", tema);
+                botao.setAttribute("aria-checked", tema === "dark" ? "true" : "false");
+                try { localStorage.setItem("tema", tema); } catch (e) {}
+              }
+
+              let salvo = null;
+              try { salvo = localStorage.getItem("tema"); } catch (e) {}
+              const preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+              aplicarTema(salvo || preferido);
+
+              botao.addEventListener("click", function () {
+                aplicarTema(raiz.getAttribute("data-theme") === "dark" ? "light" : "dark");
+              });
+            })();
+    </script>
 
 </body>
 </html>

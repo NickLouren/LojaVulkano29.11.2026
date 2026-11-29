@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vulkano Store | Roupas e Tênis</title>
+    
+    <link rel="StyleSheet" href="stylesheet.css" />
+    <meta name="description" content="Roupas e tênis com entrega para todo o Brasil.">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topo">
+        <a class="logo" href="#">
+            <img src="imagens/logo-vulkano.png" alt="Vulkano Store" height="40">
+        </a>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="roupas.html">Roupas</a>
+            <a href="tenis.html">Tênis</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+        <div class="acoes">
+
+            <!--Botao modo claro/escuro -->
+            <button class="interruptor" id="botao-tema" type="button" role="switch" aria-checked="false" aria-label="Modo escuro">
+                <span class="icone icone-sol">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                </span>
+                <span class="icone icone-lua">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                </span>
+                <span class="bolinha"></span>
+            </button>
+
+            <!-- Carrinho-->
+            <a class="carrinho" href="carrinho.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"></circle>
+                    <circle cx="18" cy="20" r="1.5"></circle>
+                    <path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.3a1 1 0 0 0 1-.8L21 7H6"></path>
+                </svg>
+                <span>Carrinho (<span id="contador">0</span>)</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- DESTAQUE (TOPO) -->
+        <section class="destaque" id="inicio">
+            <h1>Conforto com presença, todo dia.</h1>
+            <p>Peças selecionadas, preço justo e entrega para todo o Brasil.</p>
+            <a class="botao botao-claro" href="#tenis">Ver tênis</a>
+            <a class="botao botao-destaque" href="#destaques">Destaques</a>
+            <a class="botao botao-claro" href="#roupas">Ver roupas</a>
+        </section>
+
+        <!-- DESTAQUES -->
+        <section class="secao" id="destaques">
+            <h2>Destaques</h2>
+            <div class="carrossel">
+                <button class="carrossel-seta carrossel-esq" type="button" aria-label="Destaques anteriores">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+                </button>
+
+                <div class="carrossel-faixa" id="faixa-destaques">
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20001"
+                             data-imagens=""
+                             data-estoque="38:2, 40:3, 42:1">
+                        <span class="selo-desconto">-50%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis de corrida</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 449,90</span>
+                            <span class="preco">R$ 224,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20002"
+                             data-imagens=""
+                             data-estoque="37:1, 39:2, 41:2">
+                        <span class="selo-desconto">-40%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis cano alto</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 299,90</span>
+                            <span class="preco">R$ 179,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20003"
+                             data-imagens=""
+                             data-estoque="36:2, 38:1, 40:4">
+                        <span class="selo-desconto">-30%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Tênis casual branco</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 399,90</span>
+                            <span class="preco">R$ 279,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <article class="produto produto-destaque"
+                             data-codigo="20004"
+                             data-imagens=""
+                             data-estoque="38:3, 40:2, 42:2">
+                        <span class="selo-desconto">-20%</span>
+                        <div class="foto">Foto</div>
+                        <h3>Chinelo slide</h3>
+                        <p class="preco-linha">
+                            <span class="preco-antigo">R$ 199,90</span>
+                            <span class="preco">R$ 159,90</span>
+                        </p>
+                        <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                    </article>
+
+                    <button class="carrossel-seta carrossel-dir" type="button" aria-label="Próximos destaques">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+                    </button>
+                </div>
+        </section>
+
+        <!-- ROUPAS -->
+        <section class="secao" id="roupas">
+            <div class="secao-topo">
+                <h2>Roupas</h2>
+                <a class="botao botao-claro" href="roupas.html">Ver Todos</a>
+            </div>
+
+            <div class="grade">
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="30001"
+                         data-imagens="imagens/camiseta-1.jpg, imagens/camiseta-1b.jpg, imagens/camiseta-1c.jpg"
+                         data-estoque="P:3, M:5, G:2, GG:1">
+                    <img class="foto-produto" src="imagens/camiseta-1.jpg" alt="Descrição da roupa, com cor e modelo">
+                    <h3>Nome da roupa</h3>
+                    <p class="preco">R$ 79,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+        </section>
+
+        <!-- TÊNIS -->
+        <section class="secao secao-cinza" id="tenis">
+            <div class="secao-topo">
+                <h2>Tênis</h2>
+                <a class="botao botao-claro" href="tenis.html">Ver todos</a>
+            </div>
+            <div class="grade">
+
+                <article class="produto"
+                         data-codigo="17535"
+                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
+                         data-estoque="34:1, 37:1, 39:3, 40:2">
+                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
+                    <h3>Air Force - Preto</h3>
+                    <p class="preco">R$ 249,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="17535"
+                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
+                         data-estoque="34:1, 37:1, 39:3, 40:2">
+                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
+                    <h3>Air Force - Preto</h3>
+                    <p class="preco">R$ 249,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="17535"
+                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
+                         data-estoque="34:1, 37:1, 39:3, 40:2">
+                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
+                    <h3>Air Force - Preto</h3>
+                    <p class="preco">R$ 249,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto"
+                         data-codigo="17535"
+                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
+                         data-estoque="34:1, 37:1, 39:3, 40:2">
+                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
+                    <h3>Air Force - Preto</h3>
+                    <p class="preco">R$ 249,90</p>
+                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto">
+                    <div class="foto">Foto</div>
+                    <h3>Tênis de corrida</h3>
+                    <p class="preco">R$ 329,90</p>
+                    <button class="botao">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto">
+                    <div class="foto">Foto</div>
+                    <h3>Tênis cano alto</h3>
+                    <p class="preco">R$ 289,90</p>
+                    <button class="botao">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto">
+                    <div class="foto">Foto</div>
+                    <h3>Chinelo slide</h3>
+                    <p class="preco">R$ 89,90</p>
+                    <button class="botao">Adicionar ao carrinho</button>
+                </article>
+
+            </div>
+
+
+        </section>
+
+        <!-- SOBRE -->
+        <section class="secao" id="sobre">
+            <h2>Sobre a loja</h2>
+            <p class="texto">A Vulkano Store nasceu em São Paulo e, por enquanto, funciona 100% online, com entrega para todo o Brasil e prazos curtos. Nossa ideia é transformar o seu estilo do dia a dia com roupas e tênis que trazem conforto, para você vestir de manhã e aproveitar até o fim do dia.</p>
+            <p class="texto">Se o produto chegar com defeito ou você precisar trocar, nosso suporte está aqui para resolver.</p>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="secao secao-cinza" id="contato">
+            <h2>Contato</h2>
+            <p class="texto">WhatsApp: (11) 00000-0000<br>E-mail: contato@nomedaloja.com.br<br>Instagram: @VulkanoStore</p>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>&copy; 2026 Vulkano Store. Todos os direitos reservados.</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+
+    <!-- Script do Contador de Carrinho-->
+    <script src="carrinho.js"></script>
+
+    <!-- Mini Janela de Compra-->
+    <dialog class="pd" id="pd" aria-labelledby="pd-nome">
+        <button class="pd-fechar" id="pd-fechar" type="button" aria-label="Fechar">&times;</button>
+
+        <div class="pd-galeria">
+            <div class="pd-foto">
+                <img id="pd-principal" src="" alt="">
+                <button class="pd-seta pd-anterior" id="pd-anterior" type="button" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+                </button>
+                <button class="pd-seta pd-proxima" id="pd-proxima" type="button" aria-label="Próxima foto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+                </button>
+            </div>
+            <div class="pd-miniaturas" id="pd-miniaturas"></div>
+            <div class="pd-pontos" id="pd-pontos"></div>
+        </div>
+
+        <div class="pd-info">
+            <div class="pd-etiquetas">
+                <span class="pd-codigo" id="pd-codigo"></span>
+                <span class="pd-estoque" id="pd-estoque"></span>
+            </div>
+            <h3 class="pd-nome" id="pd-nome"></h3>
+            <p class="pd-preco" id="pd-preco"></p>
+
+            <p class="pd-rotulo">Escolha o tamanho</p>
+            <div class="pd-tamanhos" id="pd-tamanhos" role="radiogroup" aria-label="Tamanhos disponíveis"></div>
+            <p class="pd-aviso" id="pd-aviso" role="alert"></p>
+
+            <button class="botao pd-confirmar" id="pd-confirmar" type="button">Adicionar ao carrinho</button>
+        </div>
+    </dialog>
+
+
+
+    <!-- Botão claro/escuro -->
+    <script>
+                                               const botao = document.getElementById("botao-tema");
+                                               const raiz = document.documentElement;
+                                               function aplicarTema(tema) {
+                                               raiz.setAttribute("data-theme", tema);
+                                               botao.setAttribute("aria-checked", tema === "dark" ? "true" : "false");
+                                            try { localStorage.setItem("tema", tema); } catch (e) { }
+}
+
+                                                let salvo = null;
+                                            try { salvo = localStorage.getItem("tema"); } catch (e) {}
+                                                 const preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                                                aplicarTema(salvo || preferido);
+
+                                                botao.addEventListener("click", function () {
+                                                 aplicarTema(raiz.getAttribute("data-theme") === "dark" ? "light" : "dark");
+                                             });
+    </script>
+
+    <!-- Mini janela de compra-->
+    <script>
+(function () {
+          const pd = document.getElementById("pd");
+          const principal = document.getElementById("pd-principal");
+          const minis = document.getElementById("pd-miniaturas");
+          const pontos = document.getElementById("pd-pontos");
+          const listaTam = document.getElementById("pd-tamanhos");
+          const aviso = document.getElementById("pd-aviso");
+          const anterior = document.getElementById("pd-anterior");
+          const proxima = document.getElementById("pd-proxima");
+          const confirmar = document.getElementById("pd-confirmar");
+
+          let imagens = [], indice = 0, tamanho = null, nomeAtual = "", cardAtual = null;
+
+          function mostrar(i) {
+            indice = (i + imagens.length) % imagens.length;
+            principal.src = imagens[indice];
+            principal.alt = nomeAtual + " - foto " + (indice + 1);
+            minis.querySelectorAll(".pd-mini").forEach(function (m, k) {
+              m.setAttribute("aria-current", k === indice ? "true" : "false");
+            });
+            pontos.querySelectorAll(".pd-ponto").forEach(function (p, k) {
+              p.classList.toggle("ativo", k === indice);
+            });
+          }
+
+          document.querySelectorAll(".abrir-produto").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const card = btn.closest(".produto");
+              cardAtual = card;
+              nomeAtual = card.querySelector("h3").textContent;
+
+              document.getElementById("pd-nome").textContent = nomeAtual;
+              document.getElementById("pd-preco").textContent = card.querySelector(".preco").textContent;
+              document.getElementById("pd-codigo").textContent = card.dataset.codigo ? "#" + card.dataset.codigo : "";
+
+              // Fotos
+              imagens = (card.dataset.imagens || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+              if (!imagens.length) {
+                const img = card.querySelector("img");
+                if (img) imagens = [img.getAttribute("src")];
+              }
+              minis.innerHTML = "";
+              pontos.innerHTML = "";
+              imagens.forEach(function (src, k) {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "pd-mini";
+                b.setAttribute("aria-label", "Ver foto " + (k + 1));
+                const im = document.createElement("img");
+                im.src = src;
+                im.alt = "";
+                b.appendChild(im);
+                b.addEventListener("click", function () { mostrar(k); });
+                minis.appendChild(b);
+
+                const p = document.createElement("span");
+                p.className = "pd-ponto";
+                pontos.appendChild(p);
+              });
+              const varias = imagens.length > 1;
+              minis.hidden = !varias;
+              pontos.hidden = !varias;
+              anterior.hidden = !varias;
+              proxima.hidden = !varias;
+              if (imagens.length) mostrar(0);
+
+              // Tamanhos e estoque
+              listaTam.innerHTML = "";
+              tamanho = null;
+              aviso.textContent = "";
+              let total = 0;
+              (card.dataset.estoque || "").split(",").forEach(function (par) {
+                const partes = par.split(":");
+                const n = (partes[0] || "").trim();
+                const qtd = parseInt(partes[1], 10);
+                if (!n || !(qtd > 0)) return;
+                total += qtd;
+
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "pd-tam";
+                b.setAttribute("role", "radio");
+                b.setAttribute("aria-checked", "false");
+                const forte = document.createElement("strong");
+                forte.textContent = n;
+                const sub = document.createElement("span");
+                sub.textContent = qtd;
+                b.appendChild(forte);
+                b.appendChild(sub);
+                b.addEventListener("click", function () {
+                  tamanho = n;
+                  listaTam.querySelectorAll(".pd-tam").forEach(function (x) {
+                    x.setAttribute("aria-checked", x === b ? "true" : "false");
+                  });
+                  aviso.textContent = "";
+                });
+                listaTam.appendChild(b);
+              });
+
+              document.getElementById("pd-estoque").textContent = total > 0 ? "✓ Estoque: " + total : "Esgotado";
+              confirmar.disabled = total === 0;
+
+              pd.showModal();
+            });
+          });
+
+          anterior.addEventListener("click", function () { mostrar(indice - 1); });
+          proxima.addEventListener("click", function () { mostrar(indice + 1); });
+          document.getElementById("pd-fechar").addEventListener("click", function () { pd.close(); });
+
+          pd.addEventListener("keydown", function (e) {
+            if (imagens.length < 2) return;
+            if (e.key === "ArrowLeft") mostrar(indice - 1);
+            if (e.key === "ArrowRight") mostrar(indice + 1);
+          });
+
+          confirmar.addEventListener("click", function () {
+            if (!tamanho) {
+              aviso.textContent = "Escolha um tamanho para continuar.";
+              return;
+            }
+            if (!window.Carrinho) {
+              aviso.textContent = "Não foi possível adicionar. Confira se o carrinho.js está na pasta do site.";
+              return;
+            }
+            const precoTexto = cardAtual.querySelector(".preco").textContent;
+            const preco = parseFloat(precoTexto.replace(/[^\d,]/g, "").replace(",", "."));
+            window.Carrinho.adicionar({
+              id: (cardAtual.dataset.codigo || nomeAtual) + "-" + tamanho,
+              nome: nomeAtual,
+              preco: preco,
+              tamanho: tamanho,
+              imagem: imagens[0] || ""
+            });
+            pd.close();
+          });
+})();
+    </script>
+
+    <!--Carrosel Destaques -->
+    <script>
+(function () {
+                                  const faixa = document.getElementById("faixa-destaques");
+                                  const esq = document.querySelector(".carrossel-esq");
+                                  const dir = document.querySelector(".carrossel-dir");
+                                  if (!faixa || !esq || !dir) return;
+
+                                  function passo() {
+                                    const card = faixa.querySelector(".produto");
+                                    const gap = parseFloat(getComputedStyle(faixa).columnGap) || 24;
+                                    return card ? card.offsetWidth + gap : 260;
+                                  }
+
+                                  function atualizar() {
+                                    const cabe = faixa.scrollWidth <= faixa.clientWidth + 2;
+                                    esq.hidden = cabe;
+                                    dir.hidden = cabe;
+                                    esq.disabled = faixa.scrollLeft <= 2;
+                                    dir.disabled = faixa.scrollLeft >= faixa.scrollWidth - faixa.clientWidth - 2;
+                                  }
+
+                                  esq.addEventListener("click", function () {
+                                    faixa.scrollBy({ left: -passo(), behavior: "smooth" });
+                                  });
+                                  dir.addEventListener("click", function () {
+                                    faixa.scrollBy({ left: passo(), behavior: "smooth" });
+                                  });
+
+                                  faixa.addEventListener("scroll", atualizar, { passive: true });
+                                  window.addEventListener("resize", atualizar);
+                                  atualizar();
+})();
+    </script>
+
+</body>
+</html>

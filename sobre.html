@@ -1,11 +1,141 @@
 ﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8" />
-    <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre | Vulkano Store</title>
+    <meta name="description" content="Conheça a Vulkano Store: loja online de São Paulo com entrega para todo o Brasil.">
+    <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+
+    <!-- CABEÇALHO (igual ao das outras páginas) -->
+    <header class="topo">
+        <a class="logo" href="index.html">
+            <img src="imagens/logo-vulkano.png" alt="Vulkano Store" height="40">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="roupas.html">Roupas</a>
+            <a href="tenis.html">Tênis</a>
+            <a href="sobre.html" aria-current="page">Sobre</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <div class="acoes">
+            <button class="interruptor" id="botao-tema" type="button" role="switch" aria-checked="false" aria-label="Modo escuro">
+                <span class="icone icone-sol">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                </span>
+                <span class="icone icone-lua">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                </span>
+                <span class="bolinha"></span>
+            </button>
+
+            <a class="carrinho" href="carrinho.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"></circle>
+                    <circle cx="18" cy="20" r="1.5"></circle>
+                    <path d="M2 3h3l2.6 12.4a1 1 0 0 0 .8.8h9.3a1 1 0 0 0 1-.8L21 7H6"></path>
+                </svg>
+                <span>Carrinho (<span id="contador">0</span>)</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HISTÓRIA DA LOJA -->
+        <section class="secao" id="sobre">
+            <div class="sobre-layout">
+
+                <img class="sobre-foto sobre-foto-esq" src="imagens/sobreimg1.png"
+                     alt="Modelo de costas usando camiseta preta oversized com estampa">
+                <img class="sobre-foto sobre-foto-dir" src="imagens/sobreimg2.png"
+                     alt="Modelo usando camiseta preta oversized da Vulkano">
+
+                <div class="sobre-conteudo">
+                    <h1 class="pagina-titulo">Sobre a loja</h1>
+
+                    <p class="texto">A Vulkano Store nasceu em São Paulo com o propósito de trazer mais estilo, personalidade e conforto para o seu dia a dia. Somos uma loja 100% online, com entregas para todo o Brasil e o compromisso de oferecer praticidade, qualidade e agilidade em cada pedido.</p>
+
+                    <p class="texto">Acreditamos que a moda vai muito além de simplesmente se vestir, ela é uma forma de expressar quem você é, sua personalidade e seu jeito de enxergar o mundo. Por isso, buscamos reunir diferentes estilos e tendências que fazem parte da identidade urbana de São Paulo. Em nossa loja, você encontra peças inspiradas no Oversized, com modelagens mais amplas e modernas, no Streetwear, que carrega a essência da cultura urbana, além de roupas esportivas que unem conforto e funcionalidade.</p>
+
+                    <p class="texto">Também valorizamos o estilo das grandes marcas, trazendo referências que combinam autenticidade e atitude, sem deixar de lado o minimalismo, com peças versáteis, básicas e elegantes para quem prefere um visual mais discreto.</p>
+
+                    <p class="texto">Nossa missão é oferecer opções para todos os momentos, seja para sair com os amigos, praticar atividades físicas ou simplesmente aproveitar o dia com conforto e confiança. Queremos que cada peça escolhida faça você se sentir bem, sem precisar abrir mão do seu estilo.</p>
+
+                    <p class="frase-destaque"><span>Vulkano Store:</span> vista sua personalidade, viva seu estilo.</p>
+                </div>
+
+</section>
+
+        <!-- DESTAQUES DA LOJA -->
+        <section class="secao secao-cinza">
+            <h2>Por que comprar com a gente</h2>
+            <div class="sobre-cards">
+
+                <article class="sobre-card">
+                    <h3>Entrega para todo o Brasil</h3>
+                    <p>Compre de onde estiver e receba em casa, com prazos curtos.</p>
+                </article>
+
+                <article class="sobre-card">
+                    <h3>Conforto no dia a dia</h3>
+                    <p>Roupas e tênis escolhidos para vestir de manhã e aproveitar até o fim do dia.</p>
+                </article>
+
+                <article class="sobre-card">
+                    <h3>Suporte de verdade</h3>
+                    <p>Defeito ou troca? Nosso suporte está aqui para resolver.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CHAMADA PARA CONTATO -->
+        <section class="secao sobre-contato">
+            <h2>Ficou com alguma dúvida?</h2>
+            <p class="texto">Fale com a gente e responderemos o mais rápido possível.</p>
+            <a class="botao" href="contato.html">Falar com a loja</a>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>&copy; 2026 Vulkano Store. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- CARRINHO (igual em todas as páginas) -->
+    <script src="carrinho.js"></script>
+
+    <!-- MODO ESCURO (igual ao das outras páginas) -->
+    <script>(function () {
+      const botao = document.getElementById("botao-tema");
+      const raiz = document.documentElement;
+
+      function aplicarTema(tema) {
+        raiz.setAttribute("data-theme", tema);
+        botao.setAttribute("aria-checked", tema === "dark" ? "true" : "false");
+        try { localStorage.setItem("tema", tema); } catch (e) {}
+      }
+
+      let salvo = null;
+      try { salvo = localStorage.getItem("tema"); } catch (e) {}
+      const preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      aplicarTema(salvo || preferido);
+
+      botao.addEventListener("click", function () {
+        aplicarTema(raiz.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();</script>
 
 </body>
 </html>
