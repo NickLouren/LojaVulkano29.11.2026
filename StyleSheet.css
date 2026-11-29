@@ -53,6 +53,23 @@ a {
     z-index: 10;
 }
 
+/* Logo */
+.logo {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+    .logo img {
+        display: block;
+        height: 40px;
+        width: auto;
+        max-width: 100%;
+    }
+:root[data-theme="dark"] .logo img {
+    filter: brightness(1.7) saturate(1.1);
+}
+
 /*------------------------------*/
 
 .menu {
