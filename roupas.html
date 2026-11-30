@@ -1,11 +1,228 @@
 ﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8" />
-    <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roupas | Vulkano Store</title>
+    <meta name="description" content="Confira as roupas da Vulkano Store.">
+    <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+
+    <!-- CABEÇALHO (igual ao das outras páginas) -->
+    <header class="topo">
+        <div class="topo-esq">
+            <a class="logo" href="index.html">
+                <img src="imagens/logo-vulkano.png" alt="Vulkano Store" height="40">
+            </a>
+
+            <div class="conta">
+                <a class="botao botao-claro" href="login.html">Login</a>
+                <a class="botao" href="registro.html">Registrar-se</a>
+            </div>
+        </div>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="roupas.html" aria-current="page">Roupas</a>
+            <a href="tenis.html">Tênis</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <div class="acoes">
+            <button class="interruptor" id="botao-tema" type="button" role="switch" aria-checked="false" aria-label="Modo escuro">
+                <span class="icone icone-sol">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                </span>
+                <span class="icone icone-lua">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                </span>
+                <span class="bolinha"></span>
+            </button>
+
+            <a class="carrinho" href="carrinho.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"></circle>
+                    <circle cx="18" cy="20" r="1.5"></circle>
+                    <path d="M2 3h3l2.6 12.4a1 1 0 0 0 .8.8h9.3a1 1 0 0 0 1-.8L21 7H6"></path>
+                </svg>
+                <span>Carrinho (<span id="contador">0</span>)</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="secao" id="roupas">
+
+            <!-- Caminho da página -->
+            <nav class="migalhas" aria-label="Você está em">
+                <a href="index.html">Início</a> &rsaquo; <span aria-current="page">Roupas</span>
+            </nav>
+
+            <h1 class="pagina-titulo">Roupas</h1>
+            <p class="pagina-sub">Confira as roupas disponíveis e escolha o seu tamanho.</p>
+
+            <!-- Se não houver nenhuma roupa, apague o bloco "loja-layout" inteiro
+                 e use somente esta linha:
+            <p class="sem-estoque">Sem estoque</p>
+            -->
+
+            <div class="loja-layout">
+
+                <!-- LISTA DE CATEGORIAS (lado esquerdo) -->
+                <aside class="filtros" aria-label="Filtrar roupas por categoria">
+                    <h2 class="filtros-titulo">Categorias</h2>
+                    <ul class="filtros-lista">
+                        <li><label class="filtro"><input type="checkbox" value="todas" checked> <span>Todas</span></label></li>
+                        <li><label class="filtro"><input type="checkbox" value="oversized"> <span>Oversized</span></label></li>
+                        <li><label class="filtro"><input type="checkbox" value="minimalistas"> <span>Minimalistas</span></label></li>
+                        <li><label class="filtro"><input type="checkbox" value="streetwear"> <span>Streetwear</span></label></li>
+                        <li><label class="filtro"><input type="checkbox" value="esportivas"> <span>Esportivas</span></label></li>
+                        <li><label class="filtro"><input type="checkbox" value="moletons"> <span>Moletons</span></label></li>
+                        <li><label class="filtro"><input type="checkbox" value="marcas"> <span>Marcas</span></label></li>
+                    </ul>
+                </aside>
+
+                <!-- PRODUTOS (lado direito) -->
+                <div class="loja-produtos">
+                    <p class="filtro-status" id="filtro-status" role="status"></p>
+
+                    <!-- GRADE DE PRODUTOS -->
+                    <div class="grade">
+
+                        <!-- PRODUTO: copie este bloco <article> para cada roupa nova.
+                             Em data-categorias, escreva as categorias da peça separadas por espaço:
+                             oversized, minimalistas, streetwear, esportivas, moletons, marcas -->
+                        <article class="produto"
+                                 data-codigo="30001"
+                                 data-categorias="oversized streetwear"
+                                 data-imagens=""
+                                 data-estoque="P:3, M:5, G:2, GG:1">
+                            <!-- Quando tiver a foto, troque a linha abaixo por:
+                                 <img class="foto-produto" src="imagens/roupa-1.jpg" alt="Descrição da roupa"> -->
+                            <div class="foto">Foto</div>
+                            <h3>Nome da roupa 1</h3>
+                            <p class="preco">R$ 79,90</p>
+                            <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                        </article>
+
+                        <article class="produto"
+                                 data-codigo="30002"
+                                 data-categorias="minimalistas"
+                                 data-imagens=""
+                                 data-estoque="P:2, M:4, G:4, GG:2">
+                            <div class="foto">Foto</div>
+                            <h3>Nome da roupa 2</h3>
+                            <p class="preco">R$ 139,90</p>
+                            <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                        </article>
+
+                        <article class="produto"
+                                 data-codigo="30003"
+                                 data-categorias="moletons oversized"
+                                 data-imagens=""
+                                 data-estoque="M:3, G:2, GG:1">
+                            <div class="foto">Foto</div>
+                            <h3>Nome da roupa 3</h3>
+                            <p class="preco">R$ 149,90</p>
+                            <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                        </article>
+
+                        <article class="produto"
+                                 data-codigo="30004"
+                                 data-categorias="esportivas marcas"
+                                 data-imagens=""
+                                 data-estoque="P:1, M:2, G:3">
+                            <div class="foto">Foto</div>
+                            <h3>Nome da roupa 4</h3>
+                            <p class="preco">R$ 99,90</p>
+                            <button class="botao abrir-produto">Adicionar ao carrinho</button>
+                        </article>
+
+                    </div>
+
+                    <p class="filtro-vazio" id="filtro-vazio" hidden>Nenhum produto nesta categoria no momento.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>&copy; 2026 Vulkano Store. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JANELA DO PRODUTO (escolha de tamanho e fotos) -->
+    <dialog class="pd" id="pd" aria-labelledby="pd-nome">
+        <button class="pd-fechar" id="pd-fechar" type="button" aria-label="Fechar">&times;</button>
+
+        <div class="pd-galeria">
+            <div class="pd-foto">
+                <img id="pd-principal" alt="">
+                <button class="pd-seta pd-anterior" id="pd-anterior" type="button" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+                </button>
+                <button class="pd-seta pd-proxima" id="pd-proxima" type="button" aria-label="Próxima foto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+                </button>
+            </div>
+            <div class="pd-miniaturas" id="pd-miniaturas"></div>
+            <div class="pd-pontos" id="pd-pontos"></div>
+        </div>
+
+        <div class="pd-info">
+            <div class="pd-etiquetas">
+                <span class="pd-codigo" id="pd-codigo"></span>
+                <span class="pd-estoque" id="pd-estoque"></span>
+            </div>
+            <h3 class="pd-nome" id="pd-nome"></h3>
+            <p class="pd-preco" id="pd-preco"></p>
+
+            <p class="pd-rotulo">Escolha o tamanho</p>
+            <div class="pd-tamanhos" id="pd-tamanhos" role="radiogroup" aria-label="Tamanhos disponíveis"></div>
+            <p class="pd-aviso" id="pd-aviso" role="alert"></p>
+
+            <button class="botao pd-confirmar" id="pd-confirmar" type="button">Adicionar ao carrinho</button>
+        </div>
+    </dialog>
+
+    <!-- CARRINHO (igual em todas as páginas) -->
+    <script src="carrinho.js"></script>
+
+    <!-- JANELA DO PRODUTO -->
+    <script src="produto.js"></script>
+
+    <!-- FILTRO POR CATEGORIA -->
+    <script src="filtro.js"></script>
+
+    <!-- MODO ESCURO (igual ao das outras páginas) -->
+    <script>
+            (function () {
+              const botao = document.getElementById("botao-tema");
+              const raiz = document.documentElement;
+
+              function aplicarTema(tema) {
+                raiz.setAttribute("data-theme", tema);
+                botao.setAttribute("aria-checked", tema === "dark" ? "true" : "false");
+                try { localStorage.setItem("tema", tema); } catch (e) {}
+              }
+
+              let salvo = null;
+              try { salvo = localStorage.getItem("tema"); } catch (e) {}
+              const preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+              aplicarTema(salvo || preferido);
+
+              botao.addEventListener("click", function () {
+                aplicarTema(raiz.getAttribute("data-theme") === "dark" ? "light" : "dark");
+              });
+            })();
+    </script>
 
 </body>
 </html>
