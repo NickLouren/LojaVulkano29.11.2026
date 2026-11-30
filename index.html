@@ -313,76 +313,11 @@
                 <h2>Tênis</h2>
                 <a class="botao botao-claro" href="tenis.html">Ver todos</a>
             </div>
-            <div class="grade">
-
-                <article class="produto"
-                         data-codigo="17535"
-                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
-                         data-estoque="34:1, 37:1, 39:3, 40:2">
-                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
-                    <h3>Air Force - Preto</h3>
-                    <p class="preco">R$ 249,90</p>
-                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
-                </article>
-
-                <article class="produto"
-                         data-codigo="17535"
-                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
-                         data-estoque="34:1, 37:1, 39:3, 40:2">
-                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
-                    <h3>Air Force - Preto</h3>
-                    <p class="preco">R$ 249,90</p>
-                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
-                </article>
-
-                <article class="produto"
-                         data-codigo="17535"
-                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
-                         data-estoque="34:1, 37:1, 39:3, 40:2">
-                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
-                    <h3>Air Force - Preto</h3>
-                    <p class="preco">R$ 249,90</p>
-                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
-                </article>
-
-                <article class="produto"
-                         data-codigo="17535"
-                         data-imagens="imagens/nikedunk1.png, imagens/nikedunk2.png, imagens/nikedunk3.png"
-                         data-estoque="34:1, 37:1, 39:3, 40:2">
-                    <img class="foto-produto" src="imagens/nikedunk1.png" alt="desc" />
-                    <h3>Air Force - Preto</h3>
-                    <p class="preco">R$ 249,90</p>
-                    <button class="botao abrir-produto">Adicionar ao carrinho</button>
-                </article>
-
-                <article class="produto">
-                    <div class="foto">Foto</div>
-                    <h3>Tênis de corrida</h3>
-                    <p class="preco">R$ 329,90</p>
-                    <button class="botao">Adicionar ao carrinho</button>
-                </article>
-
-                <article class="produto">
-                    <div class="foto">Foto</div>
-                    <h3>Tênis cano alto</h3>
-                    <p class="preco">R$ 289,90</p>
-                    <button class="botao">Adicionar ao carrinho</button>
-                </article>
-
-                <article class="produto">
-                    <div class="foto">Foto</div>
-                    <h3>Chinelo slide</h3>
-                    <p class="preco">R$ 89,90</p>
-                    <button class="botao">Adicionar ao carrinho</button>
-                </article>
-
-            </div>
-
-
+            <p class="sem-estoque">Sem estoque</p>
         </section>
 
         <!-- SOBRE -->
-        <section class="secao" id="sobre">
+        <section class="secao" id="sobre-inicio">
             <h2>Sobre a loja</h2>
             <p class="texto">A Vulkano Store nasceu em São Paulo e, por enquanto, funciona 100% online, com entrega para todo o Brasil e prazos curtos. Nossa ideia é transformar o seu estilo do dia a dia com roupas e tênis que trazem conforto, para você vestir de manhã e aproveitar até o fim do dia.</p>
             <p class="texto">Se o produto chegar com defeito ou você precisar trocar, nosso suporte está aqui para resolver.</p>
@@ -444,8 +379,8 @@
 
 
 
-    <!-- Botão claro/escuro -->
-    <script>
+                                                        <!-- Botão claro/escuro -->
+                                    <script>
                                                const botao = document.getElementById("botao-tema");
                                                const raiz = document.documentElement;
                                                function aplicarTema(tema) {
@@ -462,7 +397,7 @@
                                                 botao.addEventListener("click", function () {
                                                  aplicarTema(raiz.getAttribute("data-theme") === "dark" ? "light" : "dark");
                                                 });
-    </script>
+                                    </script>
 
     <!-- Mini janela de compra-->
     <script>

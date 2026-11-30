@@ -1513,6 +1513,15 @@ a {
 
 /*------------------------------------------------------------*/
 
+/* SOBRE-INICIO*/
+#sobre-inicio .texto + .texto {
+    margin-top: 16px;
+}
+#sobre-inicio h2 {
+    font-size: 2.2rem;
+}
+
+/*-------------------------------------------------------------*/
 /* PAGINA DO SOBRE */
 .pagina-titulo {
     font-size: 2.2rem;
@@ -1589,7 +1598,6 @@ a {
 
 
 /*Imagens dos Lados*/
-/* ===== Seção Sobre: duas fotos atrás do texto ===== */
 #sobre.sobre-banner {
     position: relative;
     isolation: isolate;
@@ -1597,26 +1605,26 @@ a {
     display: grid;
     place-items: center;
     min-height: 760px;
-    padding: 130px 5% 90px;
-    background: #070707;
+    padding: 120px 5% 140px;
+    background: #060a16;
 }
 
-    /* Camada escura no centro, para o texto ficar legível */
+/* Faixa azul-marinho atrás do texto, que se dissolve nas laterais */
     #sobre.sobre-banner::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: linear-gradient( to right, transparent 0%, rgba(7, 7, 7, 0.82) 26%, rgba(7, 7, 7, 0.82) 74%, transparent 100% );
+        background: linear-gradient( to right, transparent 0, rgba(6, 10, 22, 0.9) calc(50% - 440px), rgba(6, 10, 22, 0.9) calc(50% + 440px), transparent 100% );
     }
 
-/* Fotos: começam abaixo do topo para a cabeça aparecer inteira */
+/* Fotos: degradê em cima, embaixo e no lado do texto */
 #sobre .sobre-foto {
     position: absolute;
     top: 72px;
     z-index: -2;
-    width: 55%;
+    width: 52%;
     height: calc(100% - 72px);
     object-fit: cover;
 }
@@ -1624,19 +1632,109 @@ a {
 #sobre .sobre-foto-esq {
     left: 0;
     object-position: left top;
-    -webkit-mask-image: linear-gradient(to right, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px);
+    -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px);
+    mask-image: linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
     mask-composite: intersect;
 }
 
 #sobre .sobre-foto-dir {
     right: 0;
     object-position: right top;
-    -webkit-mask-image: linear-gradient(to left, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px);
+    -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to left, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px);
+    mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
     mask-composite: intersect;
+}
+
+/* Texto */
+#sobre .sobre-conteudo {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    text-align: left;
+}
+
+#sobre .pagina-titulo {
+    margin-bottom: 28px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+#sobre .texto {
+    max-width: none;
+    margin: 0 0 18px;
+    color: #e4e9f5;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-shadow: none;
+}
+
+#sobre .frase-destaque {
+    margin: 36px 0 24px;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+    #sobre .frase-destaque span {
+        color: #7fa4ff;
+    }
+
+    #sobre .frase-destaque + .texto {
+        margin-bottom: 0;
+        text-align: center;
+        font-size: 0.95rem;
+        color: #aab4cc;
+    }
+
+/* Telas menores: foto, texto e foto, uma embaixo da outra */
+@media (max-width: 1100px) {
+    #sobre.sobre-banner {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 32px 0 0;
+    }
+
+        #sobre.sobre-banner::before {
+            display: none;
+        }
+
+    #sobre .sobre-foto {
+        position: static;
+        z-index: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-position: center;
+    }
+
+    #sobre .sobre-foto-esq,
+    #sobre .sobre-foto-dir {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 80px), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 80px), transparent 100%);
+    }
+
+    #sobre .sobre-foto-esq {
+        order: 1;
+    }
+
+    #sobre .sobre-conteudo {
+        order: 2;
+        max-width: none;
+        padding: 24px 6%;
+    }
+
+    #sobre .sobre-foto-dir {
+        order: 3;
+    }
 }
 
 /* Texto */
@@ -1670,44 +1768,82 @@ a {
         color: #8fb0ff;
     }
 
-/* Telas menores: foto, texto e foto, uma embaixo da outra, todas inteiras */
+/* ===== Sobre: centro cinza para esconder a junção das fotos ===== */
+#sobre.sobre-banner {
+    --cinza-meio: #111111;
+    background: var(--cinza-meio);
+}
+
+    #sobre.sobre-banner::before {
+        background: linear-gradient( to right, transparent 0, var(--cinza-meio) calc(50% - 440px), var(--cinza-meio) calc(50% + 440px), transparent 100% );
+    }
+
+#sobre .texto {
+    color: #e8e8e8;
+}
+
+#sobre .frase-destaque + .texto {
+    color: #b0b0b0;
+}
+
+
+/* Painel do texto */
+#sobre .sobre-conteudo {
+    max-width: 760px;
+    padding: 40px 44px;
+    background: rgba(6, 9, 20, 0.82);
+    border: 1px solid rgba(143, 176, 255, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    text-align: left;
+}
+
+#sobre .pagina-titulo {
+    margin-bottom: 28px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+#sobre .texto {
+    max-width: none;
+    margin: 0 0 18px;
+    color: #e4e9f5;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-shadow: none;
+}
+
+#sobre .frase-destaque {
+    margin: 36px 0 24px;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+    #sobre .frase-destaque span {
+        color: #7fa4ff;
+    }
+
+    /* Última frase (suporte): menor e mais discreta */
+    #sobre .frase-destaque + .texto {
+        margin-bottom: 0;
+        text-align: center;
+        font-size: 0.95rem;
+        color: #aab4cc;
+    }
+
+/* Telas menores */
 @media (max-width: 1100px) {
-    #sobre.sobre-banner {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        padding: 32px 0 0;
-    }
-
-        #sobre.sobre-banner::before {
-            display: none;
-        }
-
-    #sobre .sobre-foto {
-        position: static;
-        z-index: auto;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-    }
-
-    #sobre .sobre-foto-esq {
-        order: 1;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 75%, transparent 100%);
-        mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 75%, transparent 100%);
-    }
-
     #sobre .sobre-conteudo {
-        order: 2;
-        padding: 40px 5%;
-    }
-
-    #sobre .sobre-foto-dir {
-        order: 3;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
-        mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
+        width: 90%;
+        margin: 32px auto;
+        padding: 28px 22px;
     }
 }
+
+
 
 /*------------------------------------------------------------*/
 

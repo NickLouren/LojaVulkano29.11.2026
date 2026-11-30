@@ -1,0 +1,187 @@
+/* sobre.css - estilos exclusivos da página Sobre (sobre.html)
+   Carregue DEPOIS do style.css. Este arquivo substitui todos os blocos
+   antigos da seção Sobre que estão no style.css. */
+
+/* ===== Seção: fundo cinza no centro, onde as fotos se encontram ===== */
+#sobre.sobre-banner {
+  --cinza-meio: #1b1b1d;   /* cor do centro: troque aqui para clarear ou escurecer */
+  --fade-topo: 28px;       /* degradê de cima das fotos */
+  --fade-baixo: 140px;     /* degradê de baixo das fotos */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 760px;
+  padding: 120px 5% 140px;
+  background: var(--cinza-meio);
+}
+
+/* Faixa cinza atrás do texto, que se dissolve nas laterais */
+#sobre.sobre-banner::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 0,
+    var(--cinza-meio) calc(50% - 440px),
+    var(--cinza-meio) calc(50% + 440px),
+    transparent 100%
+  );
+}
+
+/* ===== Fotos ===== */
+#sobre .sobre-foto {
+  position: absolute;
+  top: 72px;
+  z-index: -2;
+  width: 52%;
+  height: calc(100% - 72px);
+  object-fit: cover;
+}
+
+#sobre .sobre-foto-esq {
+  left: 0;
+  right: auto;
+  object-position: left top;
+  -webkit-mask-image:
+    linear-gradient(to right, #000 55%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-baixo)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 55%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-baixo)), transparent 100%);
+  mask-composite: intersect;
+}
+
+#sobre .sobre-foto-dir {
+  right: 0;
+  left: auto;
+  object-position: right top;
+  -webkit-mask-image:
+    linear-gradient(to left, #000 55%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-baixo)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, #000 55%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-topo), #000 calc(100% - var(--fade-baixo)), transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ===== Texto ===== */
+#sobre .sobre-conteudo {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-align: left;
+}
+
+#sobre .pagina-titulo {
+  margin-bottom: 28px;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+#sobre .texto {
+  max-width: none;
+  margin: 0 0 18px;
+  color: #e8e8e8;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  text-shadow: none;
+}
+
+#sobre .frase-destaque {
+  position: relative;
+  max-width: none;
+  margin: 36px 0 24px;
+  padding-top: 28px;
+  text-align: center;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+#sobre .frase-destaque::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 64px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: #f5b400;
+  border-radius: 999px;
+}
+
+#sobre .frase-destaque span { color: #7fa4ff; }
+
+#sobre .frase-destaque + .texto {
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #b0b0b0;
+}
+
+/* ===== Telas menores: foto, texto e foto, uma embaixo da outra ===== */
+@media (max-width: 1100px) {
+  #sobre.sobre-banner {
+    --fade-baixo: 80px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 32px 0 0;
+  }
+
+  #sobre.sobre-banner::before { display: none; }
+
+  #sobre .sobre-foto {
+    position: static;
+    z-index: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-position: center;
+  }
+
+  #sobre .sobre-foto-esq,
+  #sobre .sobre-foto-dir {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - var(--fade-baixo)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - var(--fade-baixo)), transparent 100%);
+  }
+
+  #sobre .sobre-foto-esq { order: 1; }
+  #sobre .sobre-conteudo { order: 2; max-width: none; padding: 24px 6%; }
+  #sobre .sobre-foto-dir { order: 3; }
+}
+
+#sobre .sobre-conteudo {
+    max-width: 760px;
+    padding: 40px 44px;
+    background: rgba(27, 27, 29, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 1100px) {
+    #sobre .sobre-conteudo {
+        width: 90%;
+        margin: 32px auto;
+        padding: 28px 22px;
+    }
